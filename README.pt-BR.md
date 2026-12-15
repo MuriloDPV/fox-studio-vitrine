@@ -34,6 +34,20 @@ Esta é a visão de alto nível. Os detalhes internos ficam privados de propósi
 5. **A validação e a revisão são feitas por quem não é o agente.** O sistema mede o que mudou numa cópia limpa dele mesmo, com as regras de antes de o trabalho começar. O agente não dá a própria nota. Depois, um revisor separado lê a mudança, e uma pessoa lê antes de ela chegar ao código principal.
 6. **Cada defesa tem um teste que prova que ela segura.** Cada teste de segurança roda também com a defesa tirada de propósito, e tem de ficar vermelho. Um teste que continua verde sem a defesa não prova nada, e por isso não conta.
 
+## O que ele já faz
+
+Cada item diz em que pé está. "Rodando" é instalado e em uso. "No código" é escrito e testado, esperando a instalação. "Em construção" é o que o nome diz. O que entrou em dezembro ainda não tem entrada no diário.
+
+<!-- fonte dos números desta seção (repositório privado): docs/proposals/m26-laco-o-dia-todo.md (o laço a cada 15 minutos); docs/auditoria/2026-12-11-o-major-segura.md, seção 5 (38 tarefas validadas e integradas, de 3/11 a 10/12); docs/auditoria/2026-12-07-a-cerimonia-da-c-h.md e docs/auditoria/2026-12-09-as-provas-do-haiku-e-do-fable.md (as provas dos modelos) -->
+
+- **O laço roda o dia todo.** Rodando. Ele começou trabalhando só de madrugada. Desde o fim de novembro, acorda a cada 15 minutos, vê se há tarefa aprovada, permissão em vigor e cota, e trabalha ou volta a dormir. De 3 de novembro a 10 de dezembro, 38 tarefas pequenas passaram pela validação e ficaram separadas, à espera da leitura de uma pessoa.
+- **Um modelo por tarefa.** Rodando. Cada tarefa é aprovada com um modelo e um teto: Haiku, Sonnet, Opus ou Fable, do mais leve ao mais capaz. O Sonnet é o padrão desde o começo. Os outros só entraram depois de fazer uma tarefa de prova pelo próprio laço: o Opus em 7 de dezembro, o Haiku e o Fable em 9 de dezembro.
+- **A escada.** Instalada, ainda não vista ao vivo. Quando uma tarefa falha ou é reprovada na validação, a tentativa seguinte sobe um degrau de modelo, até o teto que a pessoa aprovou. Ela não desce e não passa do teto sozinha.
+- **A revisão por outro modelo.** Rodando. Depois da validação, a mudança é lida por um modelo que não é o que a escreveu, um degrau acima. O revisor aponta; ele não aprova nada. Antes de o laço andar sozinho, o desenho e o código também foram lidos por IAs de outras empresas.
+- **O revisor que segura a integração.** Parte rodando, parte no código. Um apontamento do nível mais grave já impede a integração e chama uma pessoa. O nível logo abaixo passa a segurar também; essa parte está no código.
+- **A fábrica de tarefas.** Em construção. A pessoa dá um objetivo. Uma sessão escreve um plano de itens pequenos, cada um com escopo, critérios de aceite, modelo e as dependências entre eles. A pessoa aprova o plano inteiro de uma vez, e cada item vira uma tarefa pronta para o laço. A base no banco está instalada e o planejador está no código. Falta a parte que transforma o plano aprovado em tarefas dentro do laço, e nenhum plano rodou de ponta a ponta.
+- **O app de desktop.** Em construção. Uma janela com a conversa como tela principal, o que está rodando agora e o que espera pela pessoa. Hoje ele mostra dados de exemplo e não está ligado ao sistema.
+
 ## O que está provado e o que ainda não está
 
 "Provado", aqui, quer dizer: foi medido, e a medição está escrita no [diário público](diario/README.md), com a data. Todas as datas são de 2026. Todo o resto é desenho, e aparece como desenho.
@@ -55,11 +69,21 @@ Cada defesa acima tem o seu teste invertido: defesa tirada, teste vermelho; defe
 
 - **A ordem de parar contra o agente de verdade.** A medição acima usou uma caixa de teste. A mesma prova no agente de verdade ainda vem.
 - **Partes do modelo que ainda não têm entrada pública.** O agente sem credencial da pessoa nem do sistema, as aprovações pelo celular e pela senha, e a regra de só crescer no histórico inteiro fazem parte do desenho descrito acima, mas a prova deles ainda não está no diário público. Até uma entrada ser publicada, leia como desenho.
-- **Trabalho longo sem ninguém olhando.** Uma noite, quatro tarefas pequenas, lidas por uma pessoa de manhã. Isso não é evidência sobre semanas de trabalho sozinho nem sobre mudanças grandes.
+- **A escada ao vivo.** Ela está instalada e testada, mas nenhuma falha real subiu um degrau até agora.
+- **Os modelos em trabalho real.** As provas do Haiku e do Fable foram tarefas mínimas. Elas mostram que o modelo pedido é o modelo que roda e que a conta do custo fecha. Não mostram para que tipo de tarefa cada um serve.
+- **Trabalho longo sem ninguém olhando.** O laço já roda o dia todo, mas com tarefas pequenas, e uma pessoa ainda lê cada mudança antes de ela chegar ao código principal. Isso não é evidência sobre semanas de trabalho sozinho nem sobre mudanças grandes.
 - **Código certo.** A validação confere os critérios de aceite de uma tarefa. Ela não prova que o código não tem defeito.
 - **Uma caixa que não quebra.** A contenção diminui o tamanho do erro. Ela não torna uma fuga impossível, e este projeto não diz que torna.
 
 Aqui não há afirmação de terceiros. O FOX Studio não se apresenta como verificado nem endossado por ninguém.
+
+## O que vem
+
+- Instalar o nível novo do revisor que segura.
+- Fechar a fábrica de tarefas com um primeiro plano pequeno, do objetivo à integração.
+- Ligar o app de desktop aos dados reais, primeiro só para leitura.
+- Levar o laço a um segundo projeto, que não seja o próprio FOX Studio.
+- As provas que faltam, listadas logo acima.
 
 ## Como é construído
 
@@ -70,6 +94,10 @@ O FOX Studio é construído em cima do Claude Code, em três camadas separadas:
 3. **Execução.** Uma sessão por tarefa. Ela implementa, mede e termina com um relatório escrito.
 
 Nenhuma mudança de segurança chega ao código principal sem passar pela camada de revisão.
+
+<!-- fonte (repositório privado): docs/decisions/, 15 registros de decisão, do 0001 ao 0015; docs/auditoria/2026-12-11-o-major-segura.md, seção 5 (10.274 testes passando no fechamento de 11/12) -->
+
+Até aqui são 15 etapas fechadas, cada uma com o seu registro de decisão, e uma suíte de pouco mais de 10 mil testes. Dentro do sistema, cada parte tem nome: Maestro escolhe de quem é a vez, Kairos executa, Lince valida, Vesper revisa. A lista inteira está na [arquitetura](ARQUITETURA.md).
 
 ## Veja de perto
 
@@ -83,7 +111,7 @@ Os exemplos são ilustrativos. Mostram a forma do trabalho, sem os detalhes inte
 
 ## Quem constrói
 
-**Murilo**, desenvolvedor e fundador da **FOX**, empresa de automação e IA no interior do Rio Grande do Sul.
+**Murilo**, desenvolvedor e fundador da **FOX**, empresa de automação e IA no Brasil.
 
 ---
 
