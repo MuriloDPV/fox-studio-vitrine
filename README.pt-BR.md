@@ -97,7 +97,7 @@ Nenhuma mudança de segurança chega ao código principal sem passar pela camada
 
 <!-- fonte (repositório privado): docs/decisions/, 15 registros de decisão, do 0001 ao 0015; docs/auditoria/2026-12-11-o-major-segura.md, seção 5 (10.274 testes passando no fechamento de 11/12) -->
 
-Até aqui são 15 etapas fechadas, cada uma com o seu registro de decisão, e uma suíte de pouco mais de 10 mil testes. Dentro do sistema, cada parte tem nome: Maestro escolhe de quem é a vez, Kairos executa, Lince valida, Vesper revisa. A lista inteira está na [arquitetura](ARQUITETURA.md), e os retratos, na [família](AGENTES.md).
+Até aqui são 15 etapas fechadas, cada uma com o seu registro de decisão, e uma suíte de pouco mais de 10 mil testes. Dentro do sistema, cada parte tem nome: Orpheus escolhe de quem é a vez, Kairos executa, Lince valida, Vesper revisa. A lista inteira está na [arquitetura](ARQUITETURA.md), e os retratos, na [família](AGENTES.md).
 
 ## Veja de perto
 

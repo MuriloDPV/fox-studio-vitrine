@@ -153,6 +153,6 @@ A fresta: um de cada vez.
 
 ---
 
-O que cada um faz está na [arquitetura](ARQUITETURA.md#os-agentes-pelo-nome). Lá, três ainda aparecem com o nome antigo: Orpheus é o Maestro, Ajar é o Porteiro e IARA é o Arbiter. Muninn, por enquanto, é só o nome e o desenho.
+O que cada um faz está na [arquitetura](ARQUITETURA.md#os-agentes-pelo-nome). Muninn, por enquanto, é só o nome e o desenho.
 
 [Voltar ao README](README.pt-BR.md) · [Back to the README](README.md)

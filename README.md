@@ -97,7 +97,7 @@ No security change reaches the main branch without passing the review layer.
 
 <!-- source (private repository): docs/decisions/, 15 decision records, 0001 to 0015; docs/auditoria/2026-12-11-o-major-segura.md, section 5 (10,274 tests passing at the close of Dec 11) -->
 
-So far there are 15 closed stages, each with its own decision record, and a suite of a little over 10 thousand tests. Inside the system each part has a name: Maestro decides whose turn it is, Kairos executes, Lince validates, Vesper reviews. The full list is in the [architecture](ARQUITETURA.md), and the portraits are in [the family](AGENTES.md).
+So far there are 15 closed stages, each with its own decision record, and a suite of a little over 10 thousand tests. Inside the system each part has a name: Orpheus decides whose turn it is, Kairos executes, Lince validates, Vesper reviews. The full list is in the [architecture](ARQUITETURA.md), and the portraits are in [the family](AGENTES.md).
 
 ## Look closer
 

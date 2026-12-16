@@ -7,8 +7,8 @@ Uma visão de alto nível. Os detalhes de infraestrutura ficam no repositório p
 ```mermaid
 flowchart TD
     P[Plano<br/>itens pequenos, com dependências] -->|uma pessoa aprova o lote| T[Tarefa<br/>critérios de aceite, escopo, modelo e teto]
-    T --> M{Maestro<br/>de quem é a vez?}
-    M --> K[Kairos executa<br/>caixa isolada, rede guardada pelo Porteiro]
+    T --> M{Orpheus<br/>de quem é a vez?}
+    M --> K[Kairos executa<br/>caixa isolada, rede guardada pelo Ajar]
     K --> L{Lince valida<br/>critérios cumpridos?}
     L -->|sim| V{Vesper revisa<br/>problema grave?}
     L -->|não| E{Escada<br/>ainda há degrau até o teto?}
@@ -21,7 +21,7 @@ flowchart TD
 
 1. **Plano.** A pessoa dá um objetivo. Uma sessão escreve o plano em itens pequenos, cada um com escopo, critérios de aceite, modelo e as dependências entre eles. A pessoa aprova o plano inteiro de uma vez.
 2. **Tarefa.** Cada item aprovado vira uma tarefa no grafo. Uma tarefa só fica disponível quando aquelas de que ela depende terminaram.
-3. **Execução no sandbox.** O laço acorda, o Maestro diz de quem é a vez, e o Kairos executa a tarefa numa caixa isolada, com o modelo aprovado para ela.
+3. **Execução no sandbox.** O laço acorda, o Orpheus diz de quem é a vez, e o Kairos executa a tarefa numa caixa isolada, com o modelo aprovado para ela.
 4. **Validação.** O Lince confere os critérios de aceite numa cópia limpa, com as regras de antes do trabalho. Se a tarefa não passa, a escada sobe um degrau de modelo e tenta de novo, até o teto aprovado.
 5. **Revisão.** O Vesper lê a mudança com um modelo diferente do que a escreveu. Se aponta um problema grave, a mudança fica segura e uma pessoa é chamada.
 6. **Integração.** O que passou fica num ramo à parte. Uma pessoa lê antes de juntar ao código principal.
@@ -31,11 +31,11 @@ Nem todo esse caminho roda hoje. O trecho da tarefa à integração está instal
 ## Os agentes, pelo nome
 
 - **Inteligência Superior GAIA:** o núcleo, o orquestrador geral. É quem roda o laço e chama os outros.
-- **Maestro:** o escalonador. Diz de quem é a vez, dentro dos limites de custo, de tempo e de permissão, sem chamar modelo nenhum.
+- **Orpheus:** o escalonador. Diz de quem é a vez, dentro dos limites de custo, de tempo e de permissão, sem chamar modelo nenhum.
 - **Kairos:** o agente que executa. É o Claude Code dentro da caixa isolada, sem poderes de administrador, enxergando só a pasta daquela execução.
-- **Porteiro:** a porta da rede do agente. Só deixa passar o destino permitido e registra cada conexão.
+- **Ajar:** a porta da rede do agente. Só deixa passar o destino permitido e registra cada conexão.
 - **Lince:** a validação. Confere os critérios de aceite de fora, sem depender de nada que o agente possa ter escrito.
-- **Arbiter:** o juiz da cópia em que a validação roda. Cuida para que a régua seja a de antes do trabalho.
+- **IARA:** o juiz da cópia em que a validação roda. Cuida para que a régua seja a de antes do trabalho.
 - **Watcher:** a sonda. Olha a cópia da validação e diz o que viu; quando não consegue ver, diz que não viu.
 - **Vesper:** o revisor. Lê a mudança depois da validação e aponta problemas. Não aprova nada.
 - **Huginn:** o mensageiro. É o bot que avisa a pessoa no celular e leva as respostas dela de volta.
